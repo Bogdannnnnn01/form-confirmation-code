@@ -1,0 +1,29 @@
+COD DE CONFIRMARE PENTRU GOOGLE FORMS
+=====================================
+
+CE FACE
+  Fiecare raspuns primeste un cod de confirmare aleator (coloana "Submission Code").
+  Persoana deschide aplicatia web, introduce cheia proprie aleasa in formular si isi vede codul,
+  pe care il trimite responsabilului ca dovada ca a completat formularul.
+
+INSTALARE
+  1. In foaia de raspunsuri: Extensii -> Apps Script -> lipeste Code.gs.
+     Foaia trebuie sa se numeasca "RaspunsuriFormular", iar intrebarea din formular "CheieProprie".
+  2. Declansatoare (Triggers) -> Adauga: onFormSubmit, "Din foaia de calcul" -> "La trimiterea formularului".
+  3. Implementare -> Implementare noua -> Aplicatie web:
+     Executa ca: eu  ·  Cine are acces: oricine (sau doar cei din organizatie).
+  4. Pune linkul aplicatiei web in mesajul de confirmare al formularului (form-messages-ro.txt).
+
+RECOMANDAT IN FORMULAR (intrebarea "CheieProprie")
+  Validare raspuns -> Expresie regulata -> Se potriveste cu:
+      ^[A-Za-z]{2,10}[^A-Za-z0-9\s][A-Za-z0-9]{6,}$
+  Mesaj de eroare: "Acronimul unitatii, un simbol si cel putin 6 litere sau cifre (ex.: ABC#k7m2q9)".
+  Cu 6 caractere aleatoare exista peste 2 miliarde de variante, fata de 10.000 cu 4 cifre.
+
+PROTECTII
+  - Codul se scrie pe randul raspunsului respectiv, chiar daca doua persoane trimit in aceeasi secunda.
+  - Codurile vin dintr-o sursa aleatoare sigura (Utilities.getUuid), fara caractere care se confunda.
+  - Dupa 20 de chei gresite in 10 minute, cautarea se opreste 10 minute pentru toti
+    (impiedica ghicirea cheilor altora; aplicatia web nu poate deosebi vizitatorii intre ei).
+  - O cheie aleasa de mai multe persoane nu afiseaza niciun cod (ar putea fi codul altcuiva);
+    persoana este rugata sa contacteze responsabilul.
